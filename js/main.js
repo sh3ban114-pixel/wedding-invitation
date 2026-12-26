@@ -198,8 +198,7 @@
       try {
         var id = store.get("guestId") || crypto.randomUUID();
         store.set("guestId", id);
-        var res = await window.inviteApi.post({ action: "guest", id: id, name: name.value, message: msg.value, attending: attending });
-        if (!res.ok) throw Error(res.error);
+        await window.inviteApi.guest({ id: id, name: name.value, message: msg.value, attending: attending });
         store.set("guestName", name.value);
         if (attending) { store.set("attended", "1"); attended = true; }
         status.textContent = !attending ? "وصلت تهنئتك إلى رمضان باسمك."

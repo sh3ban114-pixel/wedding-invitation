@@ -1,8 +1,9 @@
 // إعدادات الدعوة — هذا هو الملف الوحيد الذي تحتاج تعديله.
 window.INVITE = {
-  // رابط Google Apps Script الذي ينتهي بـ /exec (الخطوات في README.md).
-  // ما دام فارغًا فلن يُحفظ الحضور ولا التهاني ولن تعمل لوحة العريس.
-  apiUrl: "",
+  // من Supabase: Project Settings ← API Keys. المفتاح العام (publishable) آمن هنا،
+  // أما المفتاح السري (secret / service_role) فلا تضعه في الموقع أبدًا.
+  supabaseUrl: "https://wzzxxfgepgdwoqykuvgv.supabase.co",
+  supabaseKey: "sb_publishable_tfmPhq1UCgkEoUtdwbYh1g_Gcj0tNLc",
 
   day: "الثلاثاء، 04 شعبان 1448 هـ · 12 يناير 2027 م",
   venue: "قاعة الأفراح الذهبية بجدة",

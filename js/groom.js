@@ -3,7 +3,6 @@
   var $ = function (s) { return document.querySelector(s); };
   var login = $("#login"), desk = $("#desk"), edit = $("#edit"), list = $("#list"), status = $("#status");
   var FIELDS = ["day", "venue", "map", "startsAt", "program"];
-  var signedIn = false;
 
   function el(tag, text) { var n = document.createElement(tag); n.textContent = text; return n; }
   function render(rows) {
@@ -20,34 +19,37 @@
   function busy(on) {
     document.querySelectorAll("#login button, #refresh, #edit button").forEach(function (b) { b.disabled = on; });
   }
+  function leave() {
+    window.inviteApi.logout();
+    login.elements.pass.value = ""; list.replaceChildren();
+    desk.hidden = true; login.hidden = false; status.textContent = "";
+  }
   async function call(action) {
     status.textContent = "";
     if (!window.inviteApi.ready()) { status.textContent = "لوحة العريس غير مفعّلة بعد."; return; }
     busy(true);
     try {
-      var body = { action: action, user: login.elements.user.value, pass: login.elements.pass.value };
-      if (action === "save") FIELDS.forEach(function (f) { body[f] = edit.elements[f].value; });
-      var res = await window.inviteApi.post(body);
-      if (!res.ok) {
-        status.textContent = res.error === "forbidden" ? "تحقق من اسم الدخول وكلمة المرور." : "تعذّر إتمام الطلب.";
-        return;
-      }
-      if (!signedIn) {
+      if (action === "login") {
+        await window.inviteApi.login(login.elements.user.value.trim(), login.elements.pass.value);
         var info = Object.assign({}, window.INVITE, await window.inviteApi.info());
         FIELDS.forEach(function (f) { edit.elements[f].value = info[f] || ""; });
-        signedIn = true; login.hidden = true; desk.hidden = false;
       }
-      render(res.rows);
+      if (action === "save") {
+        var body = {};
+        FIELDS.forEach(function (f) { body[f] = edit.elements[f].value; });
+        await window.inviteApi.save(body);
+      }
+      render(await window.inviteApi.guests());
+      if (action === "login") { login.elements.pass.value = ""; login.hidden = true; desk.hidden = false; }
       if (action === "save") status.textContent = "تم تحديث تفاصيل الدعوة.";
     } catch (e) {
-      status.textContent = "تعذّر الاتصال. حاول مجددًا.";
+      if (e.code === "forbidden") status.textContent = "تحقق من البريد وكلمة المرور.";
+      else if (e.status === 401) { leave(); status.textContent = "انتهت الجلسة. سجّل الدخول من جديد."; }
+      else status.textContent = e.status ? "تعذّر إتمام الطلب." : "تعذّر الاتصال. حاول مجددًا.";
     } finally { busy(false); }
   }
-  login.addEventListener("submit", function (e) { e.preventDefault(); call("read"); });
+  login.addEventListener("submit", function (e) { e.preventDefault(); call("login"); });
   edit.addEventListener("submit", function (e) { e.preventDefault(); call("save"); });
   $("#refresh").addEventListener("click", function () { call("read"); });
-  $("#logout").addEventListener("click", function () {
-    login.elements.pass.value = ""; signedIn = false; list.replaceChildren();
-    desk.hidden = true; login.hidden = false; status.textContent = "";
-  });
+  $("#logout").addEventListener("click", leave);
 })();
