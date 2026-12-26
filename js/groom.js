@@ -22,6 +22,7 @@
     document.querySelectorAll("#login button, #refresh, #edit button").forEach(function (b) { b.disabled = on; });
   }
   function leave() {
+    $("#code").textContent = "";
     window.inviteApi.logout();
     login.elements.pass.value = ""; list.replaceChildren();
     desk.hidden = true; login.hidden = false; status.textContent = "";
@@ -53,5 +54,25 @@
   login.addEventListener("submit", function (e) { e.preventDefault(); call("login"); });
   edit.addEventListener("submit", function (e) { e.preventDefault(); call("save"); });
   $("#refresh").addEventListener("click", function () { call("read"); });
+  $("#keep").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var btn = this.querySelector("button"), note = $("#code");
+    btn.disabled = true; note.textContent = "جارٍ التجهيز…";
+    try {
+      var rows = await window.inviteApi.guests(), code = window.vault.newCode();
+      if (!rows.length) { note.textContent = "لا توجد ردود لحفظها بعد."; return; }
+      var box = await window.vault.lock({ savedAt: new Date().toISOString(), rows: rows }, code);
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(box)], { type: "application/json" }));
+      a.download = "data.json";
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+      var secret = el("b", code); secret.dir = "ltr";
+      note.replaceChildren("الرقم السري لهذا الملف: ", secret, " — احفظه الآن، فلن يظهر مرة أخرى.");
+    } catch (err) {
+      if (err.status === 401) { leave(); status.textContent = "انتهت الجلسة. سجّل الدخول من جديد."; }
+      else note.textContent = "تعذّر إنشاء الملف. حاول مجددًا.";
+    } finally { btn.disabled = false; }
+  });
   $("#logout").addEventListener("click", leave);
 })();
