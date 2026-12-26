@@ -2,3 +2,4 @@
 
 [hidden]{display:none!important}
 .memories-link{left:auto;right:clamp(16px,4vw,54px)}.memories-link[hidden]{display:none}
+.memories-button{margin-top:26px;text-decoration:none}
