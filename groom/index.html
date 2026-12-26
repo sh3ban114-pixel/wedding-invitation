@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لك</title>
+<meta name="description" content="افتح الظرف">
+<link rel="preload" href="../assets/ramadan-lettering.webp" as="image">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main class="panel">
+<a href="../">العودة إلى الدعوة</a>
+<div class="orn" style="margin-top:36px">✦</div>
+<h1>ديوان العريس</h1>
+<form id="login">
+<label>اسم الدخول<input name="user" required autocomplete="username" dir="ltr"></label>
+<label>كلمة المرور<input name="pass" required type="password" autocomplete="current-password"></label>
+<button class="gold">دخول</button>
+</form>
+<div id="desk" hidden>
+<p id="totals"></p>
+<button id="refresh" class="outline">تحديث القائمة</button>
+<details><summary>تعديل تفاصيل الحفل</summary>
+<form id="edit">
+<label>التاريخ والوقت<input name="day" type="text" maxlength="600"></label>
+<label>اسم القاعة والمدينة<input name="venue" type="text" maxlength="600"></label>
+<label>رابط الموقع على الخريطة<input name="map" type="url" maxlength="600"></label>
+<label>وقت بدء العد التنازلي (بتوقيت مكة)<input name="startsAt" type="datetime-local"></label>
+<label>برنامج الحفل — فقرة في كل سطر<textarea name="program" maxlength="1600"></textarea></label>
+<button class="gold">حفظ التفاصيل</button>
+</form>
+</details>
+<div id="list"></div>
+<button id="logout" class="outline">تسجيل الخروج</button>
+</div>
+<p id="status" role="status"></p>
+</main>
+<div class="invitation-atmosphere" aria-hidden="true">
+<img class="drifting-signature" src="../assets/ramadan-lettering.webp" alt=""/>
+<i class="flying-star sparkle" style="left:5%;--size:7px;--drift:18px;--duration:11s;--offset:0s"></i>
+<i class="flying-star" style="left:42%;--size:3px;--drift:-23px;--duration:12.6s;--offset:-3.71s"></i>
+<i class="flying-star" style="left:79%;--size:4px;--drift:28px;--duration:14.2s;--offset:-7.42s"></i>
+<i class="flying-star" style="left:16%;--size:2px;--drift:-33px;--duration:15.8s;--offset:-11.129999999999999s"></i>
+<i class="flying-star" style="left:53%;--size:3px;--drift:38px;--duration:17.4s;--offset:-14.84s"></i>
+<i class="flying-star sparkle" style="left:90%;--size:7px;--drift:-43px;--duration:19s;--offset:-18.55s"></i>
+<i class="flying-star" style="left:27%;--size:2px;--drift:48px;--duration:20.6s;--offset:-22.259999999999998s"></i>
+<i class="flying-star" style="left:64%;--size:3px;--drift:-18px;--duration:22.200000000000003s;--offset:-25.97s"></i>
+<i class="flying-star" style="left:1%;--size:4px;--drift:23px;--duration:11s;--offset:-29.68s"></i>
+<i class="flying-star" style="left:38%;--size:2px;--drift:-28px;--duration:12.6s;--offset:-33.39s"></i>
+<i class="flying-star sparkle" style="left:75%;--size:7px;--drift:33px;--duration:14.2s;--offset:-37.1s"></i>
+<i class="flying-star" style="left:12%;--size:4px;--drift:-38px;--duration:15.8s;--offset:-40.81s"></i>
+<i class="flying-star" style="left:49%;--size:2px;--drift:43px;--duration:17.4s;--offset:-44.519999999999996s"></i>
+<i class="flying-star" style="left:86%;--size:3px;--drift:-48px;--duration:19s;--offset:-48.23s"></i>
+<i class="flying-star" style="left:23%;--size:4px;--drift:18px;--duration:20.6s;--offset:-51.94s"></i>
+<i class="flying-star sparkle" style="left:60%;--size:7px;--drift:-23px;--duration:22.200000000000003s;--offset:-55.65s"></i>
+<i class="flying-star" style="left:97%;--size:3px;--drift:28px;--duration:11s;--offset:-59.36s"></i>
+<i class="flying-star" style="left:34%;--size:4px;--drift:-33px;--duration:12.6s;--offset:-63.07s"></i>
+<i class="flying-star" style="left:71%;--size:2px;--drift:38px;--duration:14.2s;--offset:-66.78s"></i>
+<i class="flying-star" style="left:8%;--size:3px;--drift:-43px;--duration:15.8s;--offset:-70.49s"></i>
+<i class="flying-star sparkle" style="left:45%;--size:7px;--drift:48px;--duration:17.4s;--offset:-74.2s"></i>
+<i class="flying-star" style="left:82%;--size:2px;--drift:-18px;--duration:19s;--offset:-77.91s"></i>
+<i class="flying-star" style="left:19%;--size:3px;--drift:23px;--duration:20.6s;--offset:-81.62s"></i>
+<i class="flying-star" style="left:56%;--size:4px;--drift:-28px;--duration:22.200000000000003s;--offset:-85.33s"></i></div>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/groom.js"></script>
+</body>
+</html>
