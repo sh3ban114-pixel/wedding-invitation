@@ -11,31 +11,25 @@
 
 رابط صورة المعاينة في واتساب مكتوب في أعلى `index.html`؛ عدّله إذا غيّرت اسم المستودع أو الحساب.
 
-## 2. تفعيل الحضور والتهاني ولوحة العريس
+## 2. قاعدة البيانات (Supabase)
 
-GitHub Pages لا يحفظ بيانات، لذلك تُحفظ في جدول Google خاص بك.
+1. أنشئ مشروعًا في Supabase، ثم شغّل `backend/schema.sql` كاملًا في **SQL Editor**.
+2. من **Authentication ← Users ← Add user** أنشئ حساب العريس ببريده وكلمة مرور قوية.
+3. أعطه صلاحية اللوحة من **SQL Editor**:
+   ```sql
+   insert into public.grooms (user_id) select id from auth.users where email = 'GROOM_EMAIL';
+   ```
+4. ضع رابط المشروع والمفتاح العام (publishable) في `js/config.js`.
 
-1. أنشئ جدولًا جديدًا في Google Sheets، ثم **Extensions ← Apps Script**.
-2. احذف الموجود والصق محتوى `backend/Code.gs` واحفظ.
-3. من **Project Settings ← Script Properties** أضف:
-   - `GROOM_USER` — اسم دخول العريس
-   - `GROOM_PASS` — كلمة مرور قوية
-4. **Deploy ← New deployment ← Web app**، واضبط:
-   - Execute as: **Me**
-   - Who has access: **Anyone**
-5. وافق على الصلاحيات، وانسخ الرابط المنتهي بـ `/exec`.
-6. ضعه في `js/config.js` داخل `apiUrl: ""` وارفع الملف.
-7. جرّب تأكيد حضور من الموقع، ثم ادخل لوحة العريس وتأكد من ظهوره.
-
-لا تكتب كلمة المرور في أي ملف داخل المستودع. وإذا عدّلت `Code.gs` لاحقًا فانشر إصدارًا جديدًا من **Manage deployments** ليبقى الرابط نفسه.
+لا تضع المفتاح السري (`secret` أو `service_role`) ولا أي كلمة مرور في المستودع.
 
 ## التعديل
 
 | ماذا | أين |
 |---|---|
-| التاريخ والقاعة والخريطة والعد التنازلي والبرنامج | `js/config.js`، أو من لوحة العريس بعد التفعيل |
+| التاريخ والقاعة والخريطة والعد التنازلي والبرنامج | `js/config.js`، والأفضل من لوحة العريس |
 | الصور والخطوط والموسيقى | `assets/` |
 | الألوان والحركات | `css/style.css` |
 | لوحة العريس | `groom/index.html` |
 
-بعد أن يحفظ العريس التفاصيل من اللوحة تصبح لها الأولوية على `js/config.js`.
+تفاصيل الحفل المحفوظة في Supabase لها الأولوية على `js/config.js`.
