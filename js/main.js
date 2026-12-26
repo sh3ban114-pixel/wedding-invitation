@@ -158,12 +158,15 @@
     card.querySelectorAll(".art-piece").forEach(function (el) { el.classList.add("awaiting"); io.observe(el); });
   }
 
-  // يعكس تفاصيل الحفل الحالية على الصفحة المفتوحة
-  // رابط الذكرى يظهر من ظهر اليوم التالي للزواج بتوقيت مكة
+  // من ظهر اليوم التالي للزواج بتوقيت مكة تتحول الدعوة إلى ذكرى:
+  // يختفي ما عليه data-before ويظهر ما عليه data-after
   function showMemories() {
     var noon = Date.parse(String(info.startsAt || "").slice(0, 10) + "T12:00:00+03:00");
-    $(".memories-link").hidden = !(Date.now() >= noon + 864e5);
+    var over = Date.now() >= noon + 864e5;
+    document.querySelectorAll("[data-after]").forEach(function (n) { n.hidden = !over; });
+    document.querySelectorAll("[data-before]").forEach(function (n) { n.hidden = over; });
   }
+  // يعكس تفاصيل الحفل الحالية على الصفحة المفتوحة
   function applyInfo() {
     showMemories();
     if (!opened) return;
