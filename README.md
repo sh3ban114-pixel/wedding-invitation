@@ -14,10 +14,10 @@
 ## 2. قاعدة البيانات (Supabase)
 
 1. أنشئ مشروعًا في Supabase، ثم شغّل `backend/schema.sql` كاملًا في **SQL Editor**.
-2. من **Authentication ← Users ← Add user** أنشئ حساب العريس ببريده وكلمة مرور قوية.
+2. من **Authentication ← Users ← Add user** أنشئ حساب العريس: في خانة البريد اكتب اسم الدخول متبوعًا بـ `@groom.invalid` (مثل `ramadan@groom.invalid`)، وكلمة مرور قوية، مع تفعيل **Auto confirm**. يدخل العريس بالاسم وحده: `ramadan`.
 3. أعطه صلاحية اللوحة من **SQL Editor**:
    ```sql
-   insert into public.grooms (user_id) select id from auth.users where email = 'GROOM_EMAIL';
+   insert into public.grooms (user_id) select id from auth.users where email = 'ramadan@groom.invalid';
    ```
 4. ضع رابط المشروع والمفتاح العام (publishable) في `js/config.js`.
 
