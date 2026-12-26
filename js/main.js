@@ -159,7 +159,13 @@
   }
 
   // يعكس تفاصيل الحفل الحالية على الصفحة المفتوحة
+  // رابط الذكرى يظهر من ظهر اليوم التالي للزواج بتوقيت مكة
+  function showMemories() {
+    var noon = Date.parse(String(info.startsAt || "").slice(0, 10) + "T12:00:00+03:00");
+    $(".memories-link").hidden = !(Date.now() >= noon + 864e5);
+  }
   function applyInfo() {
+    showMemories();
     if (!opened) return;
     PIECES.forEach(function (p) {
       if (p[0] === "date" || p[0] === "venue") $('[data-piece="' + p[0] + '"]').replaceChildren(pieceContent(p));
@@ -238,6 +244,7 @@
   $(".stamp").addEventListener("click", open);
   $(".film-open").addEventListener("click", open);
 
+  showMemories();
   if (window.inviteApi.ready()) {
     window.inviteApi.info().then(function (data) { Object.assign(info, data); applyInfo(); }).catch(function () {});
   }
